@@ -64,19 +64,6 @@ Nun sollte die twofactor_email App schon in Nextcloud erscheinen und nach Aktivi
 docker exec -ti master-nextcloud-1 tail -f data/nextcloud.log
 ```
 
-## Tests ausführen
-
-Dockercontainer betreten:
-```
-docker exec -it master-nextcloud-1 bash
-```
-
-In twofactor_email Ordner wechseln und tests ausführen:
-```
-cd apps/twofactor_email/
-composer run-script test
-```
-
 ## Docker dev image starten:
 
 Wir befinden uns im geklonten nextcloud-docker-dev Ordner.
@@ -91,3 +78,29 @@ Builden von JS (Muss immer gemacht werden, wenn Frontend Dateien geändert wurde
 ```
 npm run build
 ```
+
+## Tests ausführen
+
+Dockercontainer betreten:
+```
+docker exec -it master-nextcloud-1 bash
+```
+
+In twofactor_email Ordner wechseln und tests ausführen:
+```
+cd apps/twofactor_email/
+composer run-script test
+```
+
+## Alte Nextcloudinstanz zum Testen starten:
+
+Es kann einfach eine Docker Instanz einer alten Version von Nextcloud gestartet werden. Wir wählen für SERVER_BRANCH den gewünschten Branch oder Tag aus https://github.com/nextcloud/server. Außerdem linken wir unseren lokalen twofactor_email Projektordner in den Container. "PFAD/ZUM" muss dabei mit dem Pfad zu unserem Klon des nextcloud-docker-dev Projektes ausgetauscht werden.
+
+```
+docker run --rm -p 8080:80 -e SERVER_BRANCH=v27.1.7 -v PFAD/ZUM/nextcloud-docker-dev/workspace/server/apps/twofactor_email:/var/www/html/apps/twofactor_email ghcr.io/juliushaertl/nextcloud-dev-php80:latest
+```
+
+Die Instanz ist möglicherweise nicht über http://nextcloud.local/ erreichbar. Ggf findest du sie in Docker Desktop (https://cloud.nextcloud.com/s/iyNGp8ryWxc7Efa?dir=undefined&path=%2F1%20Setting%20up%20a%20development%20environment%2FTutorial%20for%20Ubuntu&openfile=6446103#h-2-access-your-nextcloud-in-the-browser)
+
+![image](https://github.com/datenschutz-individuell/twofactor_email/assets/19239340/1a8a233e-8884-4e1f-9d7c-23a787a4b841)
+
