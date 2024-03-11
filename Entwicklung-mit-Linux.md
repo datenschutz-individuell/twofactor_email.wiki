@@ -6,7 +6,8 @@ Hier wird erklärt wie man eine Umgebung auf Linux mit Docker einrichtet, um an 
 
 Virtualization Support muss nur aktiviert werden, wenn nicht eh schon ist.
 
-Nexctloud Anleitung (Falls Browser nicht automatisch öffnet: "1 Ubuntu install docker app.md"):
+Nextcloud Anleitung:
+- Blöderweise funktioniert der Link nicht richtig in allen Browsern. Falls er nicht funktioniert klicke auf der erscheinenden Seite auf "1 Ubuntu install docker app.md"
 - https://cloud.nextcloud.com/s/iyNGp8ryWxc7Efa?dir=undefined&path=%2F1%20Setting%20up%20a%20development%20environment%2FTutorial%20for%20Ubuntu&openfile=6446104
 
 Ausführliche Anleitung:
