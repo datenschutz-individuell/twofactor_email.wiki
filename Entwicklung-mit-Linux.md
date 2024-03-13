@@ -106,9 +106,10 @@ Die Instanz ist möglicherweise nicht über http://nextcloud.local/ erreichbar. 
 ![image](https://github.com/datenschutz-individuell/twofactor_email/assets/19239340/1a8a233e-8884-4e1f-9d7c-23a787a4b841)
 _____
 
-## Olavs more minimalistic approach on Arch Linux (Thanks, Niklas :) ):
+## Olavs more minimalistic approach on Arch Linux
 
-Following this Documentation: https://juliushaertl.github.io/nextcloud-docker-dev/basics/overview/#default-users
+* Credits: @seyfahni
+* Following the original [Nextcloud Docker DEV documentation](https://juliushaertl.github.io/nextcloud-docker-dev/)
 
 ```
 # AS ROOT
