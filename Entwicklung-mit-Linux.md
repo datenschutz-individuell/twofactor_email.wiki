@@ -106,11 +106,14 @@ Die Instanz ist möglicherweise nicht über http://nextcloud.local/ erreichbar. 
 ![image](https://github.com/datenschutz-individuell/twofactor_email/assets/19239340/1a8a233e-8884-4e1f-9d7c-23a787a4b841)
 _____
 
-## Olavs Minimal-Anleitung (Danke, Niklas :) ):
+## Olavs more minimalistic approach on Arch Linux (Thanks, Niklas :) ):
+
+Following this Documentation: https://juliushaertl.github.io/nextcloud-docker-dev/basics/overview/#default-users
 
 ```
 # AS ROOT
 pacman -S docker docker-compose docker-buildx
+# optional, but provides more networks with lesser hosts per network, buildkit still necessary or default meanwhile?
 cat >/etc/docker/daemon.json <<'EOF' {
   "default-address-pools": [
     {
@@ -135,5 +138,10 @@ cd nextcloud-docker-dev
 ./bootstrap.sh
 # Wait until finished without error ##QUESTION: How to upgrade this later on?
 
-docker compose up -d nextcloud
+docker compose up --pull always -d nextcloud
+# Nextcloud instance should be accessible from the host via http://nextcloud.local:80/
+# User: admin, Password: admin
+# additional default users see https://juliushaertl.github.io/nextcloud-docker-dev/basics/overview/#default-users
+
+
 ```
