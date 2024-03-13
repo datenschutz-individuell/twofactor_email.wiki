@@ -104,4 +104,33 @@ docker run --rm -p 8080:80 -e SERVER_BRANCH=v27.1.7 -v PFAD/ZUM/nextcloud-docker
 Die Instanz ist möglicherweise nicht über http://nextcloud.local/ erreichbar. Ggf findest du sie in Docker Desktop (https://cloud.nextcloud.com/s/iyNGp8ryWxc7Efa?dir=undefined&path=%2F1%20Setting%20up%20a%20development%20environment%2FTutorial%20for%20Ubuntu&openfile=6446103#h-2-access-your-nextcloud-in-the-browser)
 
 ![image](https://github.com/datenschutz-individuell/twofactor_email/assets/19239340/1a8a233e-8884-4e1f-9d7c-23a787a4b841)
+_____
+Olavs Minimal-Anleitung (Danke, Niklas :) ):
 
+# AS ROOT
+pacman -S docker docker-compose docker-buildx
+cat >/etc/docker/daemon.json <<'EOF' {
+  "default-address-pools": [
+    {
+      "base": "172.16.0.0/12",
+      "size": 26
+    }
+  ],
+  "features": {
+    "buildkit": true
+  }
+}
+EOF
+systemctl enable --now docker.socket
+usermod -aG docker <DEV_USER>
+# In order for group memberships to be activated, log off and back on
+
+# AS DEV_USER
+# assumes a working GitHub environment including SSH key setup to bidi-sync via GIT
+# change to a reasonable dev root folder
+git clone git@github.com:juliushaertl/nextcloud-docker-dev.git
+cd nextcloud-docker-dev
+./bootstrap.sh
+# Wait until finished without error ##QUESTION: How to upgrade this later on?
+
+docker compose up -d nextcloud
