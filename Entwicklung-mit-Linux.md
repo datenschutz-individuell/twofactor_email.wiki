@@ -109,7 +109,7 @@ _____
 ## Olavs more minimalistic approach on Arch Linux
 
 * Credits: @seyfahni
-* Following the original [Nextcloud Docker DEV documentation](https://juliushaertl.github.io/nextcloud-docker-dev/)
+* Following the original [Nextcloud Docker DEV](https://github.com/juliushaertl/nextcloud-docker-dev) [documentation](https://juliushaertl.github.io/nextcloud-docker-dev/)
 
 ```
 # AS ROOT
