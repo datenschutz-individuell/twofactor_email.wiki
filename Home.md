@@ -1,1 +1,2 @@
-Welcome to the twofactor_email wiki!
+The Wiki is used mainly to host basic documentation.
+It also contains random personal development notes.
