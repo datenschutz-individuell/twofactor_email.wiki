@@ -1,1 +1,0 @@
-Help create good notes for DEVELOPERS helping to improve this app.
